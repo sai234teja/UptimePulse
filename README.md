@@ -47,8 +47,16 @@ A lightweight MERN stack application built for monitoring public HTTP/HTTPS endp
    - `npm install`
 
 ## Instructions to Run the Application
-1. Start Backend: `cd backend && npm run dev` (runs on `http://localhost:5000`)
-2. Start Frontend: `cd frontend && npm run dev` (runs on `http://localhost:5173`)
+1. Start Backend (PowerShell terminal 1, runs on `http://localhost:5000`):
+   ```powershell
+   cd backend
+   npm run dev
+   ```
+2. Start Frontend (PowerShell terminal 2, runs on `http://localhost:5173`):
+   ```powershell
+   cd frontend
+   npm run dev
+   ```
 
 ## Screenshots
 ### Live Dashboard (Monitors, Latency & Auto-Incident)
@@ -70,4 +78,5 @@ I used the **Code0 VS Code Extension (`frigga.code0`)** as an engineering assist
 - Scheduled checks run via `setInterval` inside the single Node.js process (would move to a dedicated queue/worker in production).
 - Basic hostname SSRF check without DNS rebinding protection.
 - No UI edit button for modifying an existing monitor URL directly.
+
 
