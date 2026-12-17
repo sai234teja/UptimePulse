@@ -4,7 +4,7 @@ A lightweight MERN stack application built for monitoring public HTTP/HTTPS endp
 
 ## Features and Functionality
 - Add and delete public HTTP/HTTPS monitors
-- Automatic background health checks every 60 seconds (`setInterval`) + manual **Check Now**
+- The backend performs scheduled health checks every 60 seconds (`setInterval`) + manual **Check Now**. The frontend refreshes dashboard data every 30 seconds to display the latest recorded results.
 - Live HTTP status code and latency (`ms`) tracking
 - Automatic incident lifecycle: opens an `OPEN` incident on failure and marks it `RESOLVED` on recovery
 - Basic SSRF protection blocking `localhost`, loopback, and private IP ranges
@@ -70,3 +70,4 @@ I used the **Code0 VS Code Extension (`frigga.code0`)** as an engineering assist
 - Scheduled checks run via `setInterval` inside the single Node.js process (would move to a dedicated queue/worker in production).
 - Basic hostname SSRF check without DNS rebinding protection.
 - No UI edit button for modifying an existing monitor URL directly.
+
