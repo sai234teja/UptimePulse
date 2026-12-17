@@ -47,16 +47,23 @@ A lightweight MERN stack application built for monitoring public HTTP/HTTPS endp
    - `npm install`
 
 ## Instructions to Run the Application
-1. Start Backend (PowerShell terminal 1, runs on `http://localhost:5000`):
-   ```powershell
-   cd backend
-   npm run dev
-   ```
-2. Start Frontend (PowerShell terminal 2, runs on `http://localhost:5173`):
-   ```powershell
-   cd frontend
-   npm run dev
-   ```
+
+Open two separate PowerShell terminals.
+
+**Terminal 1 ? Backend:**
+```powershell
+cd backend
+npm run dev
+```
+
+**Terminal 2 ? Frontend:**
+```powershell
+cd frontend
+npm run dev
+```
+
+Backend: `http://localhost:5000`  
+Frontend: `http://localhost:5173`
 
 ## Screenshots
 ### Live Dashboard (Monitors, Latency & Auto-Incident)
@@ -66,7 +73,7 @@ A lightweight MERN stack application built for monitoring public HTTP/HTTPS endp
 ![SSRF Block Error](screenshots/ssrf-block.png)
 
 ## AI Development Experience (Code0)
-I used the **Code0 VS Code Extension (`frigga.code0`)** as an engineering assistant during architecture setup, API/service implementation, frontend integration, and verification. Every generated snippet was independently run, tested against live endpoints and MongoDB Atlas, and validated for security and error handling. See `CODE0_LOG.md` for full details.
+I used the **Code0 VS Code Extension (`frigga.code0`)** as an engineering assistant during architecture setup, API/service implementation, frontend integration, and verification. I used the **Code0 VS Code Extension (`frigga.code0`)** as an engineering assistant during architecture setup, API/service implementation, frontend integration, and debugging. I reviewed and tested the resulting code, including API behavior and database integration. See `CODE0_LOG.md` for the specific activities and verification outcomes. See `CODE0_LOG.md` for full details.
 
 ### Specific Tasks Where Code0 Was Used
 1. **Backend MVC & Database Setup:** Structured Express routes, controllers, Mongoose models (`Monitor`, `Check`, `Incident`), and MongoDB Atlas integration; independently verified with `/api/health` and `/api/monitors`.
