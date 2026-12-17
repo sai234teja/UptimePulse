@@ -50,13 +50,13 @@ A lightweight MERN stack application built for monitoring public HTTP/HTTPS endp
 
 Open two separate PowerShell terminals.
 
-**Terminal 1 ? Backend:**
+**Terminal 1 - Backend:**
 ```powershell
 cd backend
 npm run dev
 ```
 
-**Terminal 2 ? Frontend:**
+**Terminal 2 - Frontend:**
 ```powershell
 cd frontend
 npm run dev
