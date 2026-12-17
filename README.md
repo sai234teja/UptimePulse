@@ -1,44 +1,72 @@
 ﻿# UptimePulse - API Health Monitor & Incident Tracker
 
-A lightweight MERN stack application for monitoring public HTTP/HTTPS endpoints, logging check latency, and automatically tracking incidents when endpoints go down.
+A lightweight MERN stack application built for monitoring public HTTP/HTTPS endpoints, logging check latency (`ms`), and automatically tracking incidents when endpoints go down.
 
-## Tech Stack
-- Backend: Node.js, Express.js, Mongoose (MongoDB Atlas), Axios
-- Frontend: React.js (Vite), Axios, Custom Dark-Mode CSS
-
-## Project Structure
-- backend/config/db.js - MongoDB Atlas connection
-- backend/models/ - Monitor, Check, Incident schemas
-- backend/services/healthChecker.js - HTTP probe, SSRF block, and incident logic
-- backend/controllers/ - Request handlers
-- backend/routes/ - Express API routes
-- backend/middleware/errorHandler.js - Centralized error handler
-- backend/server.js - Entry point and 60s scheduled checks
-- frontend/src/api.js - Axios API client
-- frontend/src/App.jsx - Dashboard UI
-- CODE0_LOG.md - CodeZero (Code0) AI usage & verification log
-
-## Key Features
+## Features and Functionality
 - Add and delete public HTTP/HTTPS monitors
-- Automatic background checks every 60 seconds + manual Check Now
-- Latency (ms) and HTTP status code tracking
-- Automatic incident lifecycle (OPEN on failure, RESOLVED on recovery)
-- Basic SSRF protection blocking localhost, loopback, and private IP ranges
+- Automatic background health checks every 60 seconds (`setInterval`) + manual **Check Now**
+- Live HTTP status code and latency (`ms`) tracking
+- Automatic incident lifecycle: opens an `OPEN` incident on failure and marks it `RESOLVED` on recovery
+- Basic SSRF protection blocking `localhost`, loopback, and private IP ranges
+
+## Technologies Used
+- **Backend:** Node.js, Express.js, Mongoose (MongoDB Atlas), Axios
+- **Frontend:** React.js (Vite), Axios, Custom Dark-Mode CSS
+
+## Application Architecture
+- `backend/config/db.js` - MongoDB Atlas connection
+- `backend/models/` - `Monitor`, `Check`, and `Incident` Mongoose schemas
+- `backend/services/healthChecker.js` - HTTP probe, SSRF protection, and incident lifecycle engine
+- `backend/controllers/` - Request handlers for monitors and incidents
+- `backend/routes/` - Express REST API routes
+- `backend/middleware/errorHandler.js` - Centralized error handling
+- `backend/server.js` - Entry point and 60s background check scheduler
+- `frontend/src/api.js` - Axios API client
+- `frontend/src/App.jsx` - React dashboard UI (30s auto-refresh polling)
+- `frontend/src/App.css` - Dark-mode responsive styling
+- `CODE0_LOG.md` - Detailed Code0 AI usage and verification log
 
 ## API Endpoints
-- GET /api/health
-- GET /api/monitors
-- POST /api/monitors
-- POST /api/monitors/:id/check
-- GET /api/monitors/:id/checks
-- DELETE /api/monitors/:id
-- GET /api/incidents
+- `GET /api/health` - Backend health check
+- `GET /api/monitors` - List all monitors
+- `POST /api/monitors` - Add a new monitor and run an immediate check
+- `POST /api/monitors/:id/check` - Trigger a manual check
+- `GET /api/monitors/:id/checks` - Get recent check logs
+- `DELETE /api/monitors/:id` - Delete monitor and associated logs
+- `GET /api/incidents` - List all incidents (supports `?status=OPEN|RESOLVED`)
 
-## Local Setup
-1. Backend: cd backend -> npm install -> create .env with PORT=5000 and MONGO_URI -> npm run dev
-2. Frontend: cd frontend -> npm install -> npm run dev (http://localhost:5173)
+## Setup and Installation Instructions
+1. Clone the repository:
+   `git clone https://github.com/sai234teja/UptimePulse.git`
+2. Backend setup:
+   - `cd backend`
+   - `npm install`
+   - Create `backend/.env` with `PORT=5000` and `MONGO_URI=<your_mongodb_atlas_uri>`
+3. Frontend setup:
+   - `cd frontend`
+   - `npm install`
+
+## Instructions to Run the Application
+1. Start Backend: `cd backend && npm run dev` (runs on `http://localhost:5000`)
+2. Start Frontend: `cd frontend && npm run dev` (runs on `http://localhost:5173`)
+
+## Screenshots
+### Live Dashboard (Monitors, Latency & Auto-Incident)
+![UptimePulse Dashboard](screenshots/dashboard.png)
+
+### SSRF Protection Verification
+![SSRF Block Error](screenshots/ssrf-block.png)
+
+## AI Development Experience (Code0)
+I used the **Code0 VS Code Extension (`frigga.code0`)** as an engineering assistant during architecture setup, API/service implementation, frontend integration, and verification. Every generated snippet was independently run, tested against live endpoints and MongoDB Atlas, and validated for security and error handling. See `CODE0_LOG.md` for full details.
+
+### Specific Tasks Where Code0 Was Used
+1. **Backend MVC & Database Setup:** Structured Express routes, controllers, Mongoose models (`Monitor`, `Check`, `Incident`), and MongoDB Atlas integration; independently verified with `/api/health` and `/api/monitors`.
+2. **Health Checker Service & SSRF Validation:** Designed the HTTP probe, automatic `OPEN`/`RESOLVED` incident creation logic, and basic SSRF blocking; independently verified using `https://api.github.com` (UP), `https://httpstat.us/500` (DOWN + incident), and `http://localhost:5000/api/health` (blocked).
+3. **React Dashboard & Live Polling:** Built `api.js`, `App.jsx`, and dark-mode styles with Axios integration and `useEffect` polling; independently verified live latency changes and 60s background check updates across real public APIs.
 
 ## Known Limitations
-- No authentication/user accounts (single-workspace MVP).
-- Scheduled checks run via setInterval inside the single Node.js process.
+- No authentication or multi-user accounts (single-workspace MVP).
+- Scheduled checks run via `setInterval` inside the single Node.js process (would move to a dedicated queue/worker in production).
 - Basic hostname SSRF check without DNS rebinding protection.
+- No UI edit button for modifying an existing monitor URL directly.

@@ -13,3 +13,12 @@
   - Verified DOWN detection and automatic `OPEN` incident creation (`https://httpstat.us/500`).
   - Verified basic SSRF protection blocking `http://localhost:5000/api/health`.
 - **Known limitations documented:** No user authentication/multi-tenancy in this MVP, and scheduled checks run via `setInterval` inside the single Node process (would move to a dedicated queue/worker in production).
+
+### Activity 3: Frontend Dashboard, Live Polling & Edge-Case Validation
+- **What was built:** Built the React (Vite + Axios) dashboard (`api.js`, `App.jsx`, `App.css`) with summary stat cards, Add Monitor form, Monitors table, and Incidents tracker.
+- **How Code0 helped:** Helped structure Axios API calls, React `useEffect` polling, and clean status badge/table rendering.
+- **Independent verification performed:**
+  - Confirmed live latency (`ms`) updates across multiple real public APIs (`GitHub API`, `Google`, `HTTPBin`, `JSONPlaceholder`).
+  - Verified background `setInterval` checks updating `Last Checked` timestamps automatically.
+  - Confirmed `backend/.env` is excluded by `.gitignore` before committing to GitHub.
+- **Outcome:** End-to-end working MERN dashboard with real-time status, incident tracking, and clean repository documentation.
