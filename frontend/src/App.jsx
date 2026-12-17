@@ -19,6 +19,7 @@ function App() {
 
   const fetchData = async () => {
     try {
+      setError('');
       const [mRes, iRes] = await Promise.all([getMonitors(), getIncidents()]);
       setMonitors(mRes.data.data || []);
       setIncidents(iRes.data.data || []);
