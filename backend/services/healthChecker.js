@@ -78,12 +78,16 @@ const checkMonitor = async (monitor) => {
   const openIncident = await Incident.findOne({ monitorId: monitor._id, status: 'OPEN' });
 
   if (status === 'DOWN' && !openIncident) {
-    await Incident.create({
-      monitorId: monitor._id,
-      status: 'OPEN',
-      reason: errorMessage || 'Endpoint unreachable',
-      startedAt: now,
-    });
+    try {
+      await Incident.create({
+        monitorId: monitor._id,
+        status: 'OPEN',
+        reason: errorMessage || 'Endpoint unreachable',
+        startedAt: now,
+      });
+    } catch (err) {
+      if (err.code !== 11000) throw err;
+    }
   } else if (status === 'UP' && openIncident) {
     openIncident.status = 'RESOLVED';
     openIncident.resolvedAt = now;
@@ -96,7 +100,11 @@ const checkMonitor = async (monitor) => {
 const runAllChecks = async () => {
   const monitors = await Monitor.find();
   for (const monitor of monitors) {
-    await checkMonitor(monitor);
+    try {
+      await checkMonitor(monitor);
+    } catch (err) {
+      console.error(`Check skipped/failed for ${monitor.url}:`, err.message);
+    }
   }
 };
 
