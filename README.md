@@ -76,8 +76,7 @@ I used the **Code0 VS Code Extension (`frigga.code0`)** as an engineering assist
 ## Known Limitations
 - No authentication or multi-user accounts (single-workspace MVP).
 - Scheduled checks run via `setInterval` inside the single Node.js process (would move to a dedicated queue/worker in production).
-- Basic hostname SSRF check without DNS rebinding protection.
-- **SSRF Protection Scope (Not Production-Safe):** Validation currently checks hostname strings only. It does **not** perform DNS resolution before connecting, does **not** revalidate redirect targets (`maxRedirects: 3`), and does **not** cover all private/link-local IP ranges (e.g., IPv6/CGNAT).
+- **SSRF Protection (Not Production-Safe):** Current validation checks hostname strings but does not resolve DNS addresses before connecting, revalidate redirect destinations, or cover all private and link-local IP ranges, including IPv6 and CGNAT.
 - No UI edit button for modifying an existing monitor URL directly.
 
 
