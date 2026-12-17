@@ -27,15 +27,15 @@ const isBlockedHost = (urlString) => {
 };
 
 const checkMonitor = async (monitor) => {
-  if (isBlockedHost(monitor.url)) {
-    throw new Error('Blocked host (SSRF protection)');
-  }
   const startTime = Date.now();
   let status = 'DOWN';
   let statusCode = null;
   let errorMessage = null;
 
   try {
+    if (isBlockedHost(monitor.url)) {
+      throw new Error('Blocked host (SSRF protection)');
+    }
     const response = await axios.get(monitor.url, {
       timeout: 5000,
       maxRedirects: 3,
