@@ -1,4 +1,4 @@
-# Code0 AI Development Log
+﻿# Code0 AI Development Log
 
 I used the Code0 VS Code extension (`frigga.code0`) in three parts of this project. For each one, this log records what I asked, what I adopted or rejected, what I verified myself, and the outcome.
 
@@ -16,7 +16,7 @@ I used the Code0 VS Code extension (`frigga.code0`) in three parts of this proje
 
 ## Activity 2: Health checker and incident lifecycle (`backend/services/healthChecker.js`)
 
-- **What I asked Code0:** [CONFIRM: write in one line what you asked Code0 here, for example to help write or review `checkMonitor()` and the incident open/resolve logic. Delete this note afterwards.]
+- **What I asked Code0:** To help write and review checkMonitor() and the incident open/resolve lifecycle logic.
 - **What the code does:** `checkMonitor()` sends a real HTTP/HTTPS request with a 5 second timeout, saves a `Check` record (status, status code, latency), updates the `Monitor` snapshot, and opens an `OPEN` incident when a monitor goes down or marks it `RESOLVED` when it recovers.
 - **Fixes I made after reviewing the code:**
   - Moved the `isBlockedHost()` check inside `checkMonitor()` so every request, including the scheduled ones, re-checks the host first. Before this, a monitor that was already saved was never re-checked.
@@ -42,3 +42,4 @@ I used the Code0 VS Code extension (`frigga.code0`) in three parts of this proje
   - Background checks update the `Last Checked` time automatically.
   - `backend/.env` is ignored by Git and was not committed.
 - **Outcome:** A working MERN dashboard with live status, latency and incident tracking.
+
