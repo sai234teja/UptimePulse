@@ -11,6 +11,8 @@ const isBlockedHost = (urlString) => {
     const host = parsed.hostname.toLowerCase();
     if (
       host === 'localhost' ||
+    host.startsWith('127.') ||
+    host.startsWith('169.254.') ||
       host === '127.0.0.1' ||
       host === '0.0.0.0' ||
       host === '::1' ||
@@ -38,7 +40,7 @@ const checkMonitor = async (monitor) => {
     }
     const response = await axios.get(monitor.url, {
       timeout: 5000,
-      maxRedirects: 3,
+      maxRedirects: 0,
       validateStatus: () => true, // handle all HTTP status codes cleanly
     });
 
@@ -109,3 +111,4 @@ const runAllChecks = async () => {
 };
 
 module.exports = { isBlockedHost, checkMonitor, runAllChecks };
+
